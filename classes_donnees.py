@@ -54,7 +54,6 @@ class DonneePoisson:
         if not all(lettre.isalpha() or lettre == " " for lettre in nouveau_espece):
             raise ValueError("L'espèce doit être composé de lettres ou d'espaces")
         self.__espece = nouveau_espece
-
     @poid.setter
     def poid(self, nouveau_poid):
         # Vérification que la valeur peut se transformer en decimal
@@ -63,7 +62,6 @@ class DonneePoisson:
         except Exception:
             raise ValueError("Le poid doit être en decimal")
         self.__poid = nouveau_poid
-
     @taille.setter
     def taille(self, nouveau_taille):
         # Vérification que la valeur peut se transformer en decimal
@@ -72,7 +70,6 @@ class DonneePoisson:
         except Exception:
             raise ValueError("La taille doit être en decimal")
         self.__taille = nouveau_taille
-
     @latitude.setter
     def latitude(self, nouveau_latitude):
         # Vérification que la valeur peut se transformer en decimal
@@ -81,7 +78,6 @@ class DonneePoisson:
         except Exception:
             raise ValueError("La latitude doit être en decimal")
         self.__latitude = nouveau_latitude
-
     @longitude.setter
     def longitude(self, nouveau_longitude):
         # Vérification que la valeur peut se transformer en decimal
@@ -90,26 +86,22 @@ class DonneePoisson:
         except Exception:
             raise ValueError("Le longitude doit être en decimal")
         self.__longitude = nouveau_longitude
-
     @sexe.setter
     def sexe(self, nouveau_sexe):
         # Vérification que la valeur est un des sexes possibles
         if not nouveau_sexe in SEXE:
             raise ValueError("Le sexe doit être un des sexes possibles")
         self.__sexe = nouveau_sexe
-
     @sante.setter
     def sante(self, nouveau_sante):
         # Vérification que la valeur est un booléan
         if not isinstance(nouveau_sante, bool):
             raise ValueError("La santé doit être en booléan")
         self.__sante = nouveau_sante
-
     @niveau_sante.setter
     def niveau_sante(self, nouveau_niveau_sante):
         # Aucune vérification nécéssaire
         self.__niveau_sante = nouveau_niveau_sante
-
 
 class DonneeRecherche:
     def __init__(self):
@@ -132,10 +124,25 @@ class DonneeRecherche:
 
     @temps.setter
     def temps(self, nouveau_temps):
+        # Vérification que la valeur peut se transformer en decimal
+        try:
+            nouveau_temps = Decimal(nouveau_temps)
+        except Exception:
+            raise ValueError("Le temps doit être en decimal")
         self.__temps = nouveau_temps
     @superficie.setter
     def superficie(self, nouveau_superficie):
+        # Vérification que la valeur peut se transformer en decimal
+        try:
+            nouveau_superficie = Decimal(nouveau_superficie)
+        except Exception:
+            raise ValueError("La superficie doit être en decimal")
         self.__superficie = nouveau_superficie
     @profondeur.setter
     def profondeur(self, nouveau_profondeur):
+        # Vérification que la valeur peut se transformer en decimal
+        try:
+            nouveau_profondeur = Decimal(nouveau_profondeur)
+        except Exception:
+            raise ValueError("La profondeur doit être en decimal")
         self.__profondeur = nouveau_profondeur
