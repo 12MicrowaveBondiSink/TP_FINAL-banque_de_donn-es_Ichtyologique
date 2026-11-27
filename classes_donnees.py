@@ -72,19 +72,35 @@ class DonneePoisson:
         self.__taille = nouveau_taille
     @latitude.setter
     def latitude(self, nouveau_latitude):
-        # Vérification que la valeur peut se transformer en decimal
-        try:
-            nouveau_latitude = Decimal(nouveau_latitude)
-        except Exception:
-            raise ValueError("La latitude doit être en decimal")
+        # Vérification que ce n'est pas vide
+        if not nouveau_latitude.strip():
+            raise ValueError("La latitude ne peut pas être vide")
+        # Vérification que c'est une liste
+        if not isinstance(nouveau_latitude, list):
+            raise ValueError("La latitude doit être une liste")
+        # Vérification que les valeurs peut se transformer en decimal
+        for i, valeur in enumerate(nouveau_latitude):
+            try:
+                valeur = Decimal(valeur)
+                nouveau_latitude[i] = valeur
+            except Exception:
+                raise ValueError("La latitude doit être en decimal")
         self.__latitude = nouveau_latitude
     @longitude.setter
     def longitude(self, nouveau_longitude):
-        # Vérification que la valeur peut se transformer en decimal
-        try:
-            nouveau_longitude = Decimal(nouveau_longitude)
-        except Exception:
-            raise ValueError("Le longitude doit être en decimal")
+        # Vérification que ce n'est pas vide
+        if not nouveau_longitude.strip():
+            raise ValueError("La longitude ne peut pas être vide")
+        # Vérification que c'est une liste
+        if not isinstance(nouveau_longitude, list):
+            raise ValueError("La longitude doit être une liste")
+        # Vérification que les valeurs peut se transformer en decimal
+        for i, valeur in enumerate(nouveau_longitude):
+            try:
+                valeur = Decimal(valeur)
+                nouveau_longitude[i] = valeur
+            except Exception:
+                raise ValueError("La longitude doit être en decimal")
         self.__longitude = nouveau_longitude
     @sexe.setter
     def sexe(self, nouveau_sexe):
