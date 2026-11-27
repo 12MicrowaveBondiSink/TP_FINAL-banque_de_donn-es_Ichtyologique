@@ -1,17 +1,8 @@
+from classes_donnees import Poisson
 
-
-
-
-
-
-
-
-
-
-
-class App():
+class App(Poisson):
     def __init__(self):
-        self.espece =
-        self.poid =
-        self.taille =
-        self.c
+
+
+
+    def
