@@ -1,6 +1,7 @@
 import sqlite3
 DB_PATH = "Donnees.db"
-class Sqlite():
+
+class Sqlite:
     def __init__(self):
         self.conn = sqlite3.connect(DB_PATH)
     def creer_employee(self, mot_passe, prenom, nom, date_naissance):
