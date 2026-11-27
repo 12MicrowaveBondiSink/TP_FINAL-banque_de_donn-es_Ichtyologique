@@ -114,7 +114,7 @@ class DonneePoisson:
 
 
 class DonneeRecherche:
-    def __init__(self):
+    def __init__(self, id_poissons, date, profondeur, latitude, longitude, superficie):
         # La durée de la recherche en jours
         self.id_poissons = id_poissons
         self.date = date
