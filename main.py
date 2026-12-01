@@ -59,6 +59,7 @@ class Interface(tk.Tk):
 
     def ajouter_poisson(self):
         pass
+
     def ajouter_recherche(self):
         print("alr")
         self.frame_menu.destroy()
