@@ -1,6 +1,6 @@
-from classes_donnees import Donnee_poisson
+from classes_donnees import Poisson
 
-class App(Donnee_poisson):
+class App(Poisson):
     def __init__(self):
 
 
