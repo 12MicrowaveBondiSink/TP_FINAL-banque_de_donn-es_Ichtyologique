@@ -78,7 +78,7 @@ class DonneePoisson:
     @latitude.setter
     def latitude(self, nouveau_latitude):
         # Vérification que ce n'est pas vide
-        if not nouveau_latitude.strip():
+        if not nouveau_latitude:
             raise ValueError("La latitude ne peut pas être vide")
         # Vérification que c'est une liste
         if not isinstance(nouveau_latitude, list):
@@ -95,7 +95,7 @@ class DonneePoisson:
     @longitude.setter
     def longitude(self, nouveau_longitude):
         # Vérification que ce n'est pas vide
-        if not nouveau_longitude.strip():
+        if not nouveau_longitude:
             raise ValueError("La longitude ne peut pas être vide")
         # Vérification que c'est une liste
         if not isinstance(nouveau_longitude, list):
