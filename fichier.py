@@ -16,11 +16,12 @@ class Fichier(tk.Tk):
         self.title("menu données fichier")
         self.geometry("700x400")
         self.columnconfigure(0, weight=1)
-        self.rowconfigure([0,1,2,3], weight=1)
+        self.rowconfigure([0,1,2,3,4], weight=1)
         tk.Button(self, text="Importer JSON", command=lambda:self.importer_Json()).grid(row=0, column=0, sticky="nsew")
         tk.Button(self, text="Importer CSV", command=lambda:self.importer_CSV()).grid(row=1, column=0, sticky="nsew")
         tk.Button(self, text="Exporter JSON", command=lambda:self.exporter_Json(self.donnees())).grid(row=2, column=0, sticky="nsew")
         tk.Button(self, text="Exporter CSV", command=lambda:self.exporter_CSV(self.donnees())).grid(row=3, column=0, sticky="nsew")
+        tk.Button(self, text="Quitter", command=lambda:self.withdraw()).grid(row=4, column=0, sticky="nsew")
 
     def importer_Json(self):
         """importe un fichier Json
@@ -70,39 +71,40 @@ class Fichier(tk.Tk):
         try:
             with open(path, mode="r", encoding="utf-8") as f:
                 reader = csv.DictReader(f)
-                next(reader)
                 lit_poisson = True
                 for row in reader:
-                    if row[0] == "id_poissons":
+                    print(row)
+                    if row['id'] == "id_poissons":
                         lit_poisson = False
                         continue
                     if lit_poisson:
                         print("poisson")
-                        espece = row[1]
-                        poids = row[2]
-                        taille = row[3]
-                        latitude = row[4]
+                        espece = row['espece']
+                        poids = row['poids']
+                        taille = row['taille']
+                        latitude = row['latitude']
                         latitude_liste = [x.strip().strip("'\"") for x in latitude.strip("[]").split(",")]
-                        longitude = row[5]
+                        longitude = row['longitude']
                         longitude_liste = [x.strip().strip("'\"") for x in longitude.strip("[]").split(",")]
-                        sexe = row[6]
-                        sante = True if row[7] == "1" else False
+                        sexe = row['sexe']
+                        sante = True if row['sante'] == 1 else False
                         poisson = DonneePoisson(espece, poids, taille, latitude_liste, longitude_liste, sexe, sante,
                                                 "blablabla")
                         self.db.ajouter_poisson(poisson)
                         continue
-                    print("recherche")
-                    id_poissons = row[1]
+                    id_poissons = row['espece']
                     id_poissons_liste = [x.strip().strip("'\"") for x in id_poissons.strip("[]").split(",")]
-                    date = row[2]
-                    profondeur = row[3]
-                    latitude_r = row[4]
-                    longitude_r = row[5]
-                    superficie = row[6]
+                    date = row["poids"]
+                    profondeur = row["taille"]
+                    latitude_r = row["latitude"]
+                    longitude_r = row["longitude"]
+                    superficie = row["sexe"]
 
                     recherche = DonneeRecherche(self.db, id_poissons_liste, date, profondeur, latitude_r, longitude_r,
                                                 superficie)
                     self.db.ajouter_recherche(recherche)
+
+
                 messagebox.showinfo("Succès", "Info ajouter avec succès")
 
 

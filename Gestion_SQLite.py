@@ -50,13 +50,13 @@ class Sqlite:
         id = cursor.lastrowid
         return id
 
-    def rechercher_poisson(self, id):
+    def rechercher_poisson(self, id_poisson):
         cursor = self.conn.cursor()
         cursor.execute("""
         SELECT id
         FROM poissons
         WHERE id = ?
-        """, (id))
+        """, (id_poisson,))
         resultat = cursor.fetchone()
         return resultat is not None
     def fetch_poissons(self):

@@ -64,7 +64,7 @@ class Interface(tk.Tk):
         tk.Button(self, text = "Ajouter une recherche à la base de donnée", command= self.ajouter_recherche, font = ("Arial", 12, "bold")).grid(row=2, column=0, sticky="nsew", padx=20, pady=20)
         tk.Button(self, text = "Mesure des données et estimation de la population courante ou future", command= self.voir_graphiques, font = ("Arial", 12, "bold")).grid(row=3, column=0, sticky="nsew", padx=20, pady=20)
         tk.Button(self, text="Importer ou exporter", command=self.importer_exporter,
-                  font=("Arial", 8, "bold")).grid(row=4, column=0, sticky="nsew", padx=20, pady=20)
+                  font=("Arial", 12, "bold")).grid(row=4, column=0, sticky="nsew", padx=20, pady=20)
 
         tk.Button(self, text = "Ajouter les tests aléatoires automatisés", command = self.ajouter_tests, font = ("Arial", 12, "bold")).grid(row=5, column=0, sticky="nsew", padx=20, pady=20)
 
@@ -83,8 +83,11 @@ class Interface(tk.Tk):
         self.fichier_sous_app.creer_widgets()
 
     def ajouter_tests(self):
-        # Génère 5000 poissons dans l'océan
-        for _ in range(50):
+        # Génère 50 poissons dans l'océan
+        nb_poissons = 50
+        nb_poissons_par_recherche = 10
+        recherches = int(nb_poissons/nb_poissons_par_recherche)
+        for _ in range(nb_poissons):
             poids = round(random.uniform(0.0, 35.0), 2)
             taille = round(random.uniform(10.0, 110.0), 2)
             index_sexe = random.randint(0, 2)
@@ -98,6 +101,19 @@ class Interface(tk.Tk):
                     break
             poisson = DonneePoisson("Katsuwonus pelamis", poids, taille, [str(latitude)], [str(longitude)], sexe, sante, "blablabla")
             self.db.ajouter_poisson(poisson)
+        for index_id in range(recherches):
+            id_poissons = [str(index_id * nb_poissons_par_recherche + i) for i in range(1, nb_poissons_par_recherche + 1)]
+            date = "2026/12/10"
+            profondeur = str(round(random.uniform(0.0, 5000), 2))
+            superficie = 0
+            while True:
+                latitude = round(random.uniform(-90, 90), 2)
+                longitude = round(random.uniform(-180, 180), 2)
+                if globe.is_ocean(latitude, longitude):
+                    break
+            print(id_poissons)
+            recherche = DonneeRecherche(self.db, id_poissons, date, profondeur, latitude, longitude, superficie)
+            self.db.ajouter_recherche(recherche)
         messagebox.showinfo("Succès", "Les tests automatisés ont été entrés avec succès")
 
 

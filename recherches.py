@@ -15,7 +15,7 @@ class Recherches(tk.Tk):
 
         self.columnconfigure(0, weight=1)
         self.columnconfigure(1, weight=1)
-        self.rowconfigure([1,2,3,4,5], weight=1)
+        self.rowconfigure([1,2,3,4,5,6], weight=1)
         self.rowconfigure(0, weight=1)
 
 
@@ -48,6 +48,10 @@ class Recherches(tk.Tk):
 
         self.entry_superficie = tk.Entry(self)
         self.entry_superficie.grid(row=5, column=1, columnspan=2, sticky="ew")
+
+        self.entry_id_modification = tk.Entry(self)
+        self.entry_id_modification.grid(row=6, column=1, columnspan=2, sticky="ew")
+
 
 
     def ajouter_une_recherche(self):

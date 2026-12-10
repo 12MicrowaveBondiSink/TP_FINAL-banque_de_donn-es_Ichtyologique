@@ -171,11 +171,11 @@ class DonneeRecherche:
             try:
                int(valeur)
             except ValueError:
-                print(valeur)
                 raise ValueError("Les id sont des nombres positifs")
         for valeur in id_poissons:
-            print(isinstance(valeur, int))
-            if not self.db.rechercher_poisson(valeur):
+            print(valeur)
+            print(type(valeur))
+            if not self.db.rechercher_poisson(int(valeur)):
                 raise ValueError(f"L'id {valeur} n'est pas dans la base de donnée. Veuillez ajouter tous les poissons avant la recherche")
 
         self.__id_poissons = str(id_poissons)
