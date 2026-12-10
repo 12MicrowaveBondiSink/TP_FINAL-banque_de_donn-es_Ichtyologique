@@ -4,33 +4,15 @@ from constante import SEXE, OUINON
 from classes_donnees import DonneePoisson
 
 class Poisson(tk.Tk):
-    def __init__(self):
+    def __init__(self, db):
         # Initialisation de tkinter et de l'interface
         super().__init__()
-        self.frame_espece = None
-        self.frame_poid = None
-        self.frame_taille = None
-        self.frame_latitude = None
-        self.frame_longitude = None
-        self.frame_sexe = None
-        self.frame_sante = None
-        self.frame_description = None
-        self.frame_button = None
-        self.entry_espece = None
-        self.entry_poid = None
-        self.entry_taille = None
-        self.entry_latitude = None
-        self.entry_longitude = None
-        self.entry_sexe = None
-        self.entry_sante = None
-        self.entry_description = None
-        self.button_confirmer = None
-        self.button_annuler = None
-        self.title("menu données poisson")
-        self.geometry("700x400")
-        self.creer_widgets()
+        self.db = db
 
     def creer_widgets(self):
+        self.deiconify()
+        self.title("menu données poisson")
+        self.geometry("700x400")
         # Titre de la page
         (tk.Label(self, text="Gestion des données ichtyologique", font=("Arial", 16, "bold"))
          .place(relx=0.5, rely=0.05, anchor="center", relwidth=0.7, relheight=0.05))
@@ -84,7 +66,7 @@ class Poisson(tk.Tk):
         self.frame_button.place(relx=0.5, rely=0.9, anchor="center", relwidth=0.9, relheight=0.15)
         self.button_confirmer = ttk.Button(self.frame_button, text="Confirmer", command=self.confirmer)
         self.button_confirmer.place(relx=0.75, rely=0.47, anchor="center", relwidth=0.45, relheight=0.9)
-        self.button_annuler = ttk.Button(self.frame_button, text="Annuler", command=self.annuler)
+        self.button_annuler = ttk.Button(self.frame_button, text="Annuler", command=lambda:self.fermer())
         self.button_annuler.place(relx=0.25, rely=0.47, anchor="center", relwidth=0.45, relheight=0.9)
 
     def on_combo_change(self, event=None):
@@ -104,12 +86,24 @@ class Poisson(tk.Tk):
         entree_sexe = self.entry_sexe.get()
         entree_sante = bool(self.entry_sante.current())
         entree_description = self.entry_description.get("1.0", "end-1c").splitlines()
-        return DonneePoisson(entree_espece,entree_poid, entree_taille, entree_latitude,
+        try:
+            poisson = DonneePoisson(entree_espece,entree_poid, entree_taille, entree_latitude,
                              entree_longitude, entree_sexe, entree_sante, entree_description)
+            id = self.db.ajouter_poisson(poisson)
+            messagebox.showinfo("Succès",
+                                f"Votre poisson a été ajouté à la base de donnée avec succès. L'ID de votre poisson est {id}")
+            self.fermer()
+        except Exception as e:
+            messagebox.showwarning("Erreur du poisson", str(e))
 
-    def annuler(self):
-        self.destroy()
-
+    def fermer(self):
+        self.entry_espece.delete(0, "end")
+        self.entry_poid.delete(0, "end")
+        self.entry_taille.delete(0, "end")
+        self.entry_latitude.delete("1.0", "end-1c")
+        self.entry_longitude.delete("1.0", "end-1c")
+        self.entry_sexe.delete(0, "end")
+        self.withdraw()
 
 
 
