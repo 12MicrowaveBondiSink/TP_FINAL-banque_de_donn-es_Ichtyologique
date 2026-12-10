@@ -1,13 +1,15 @@
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog, scrolledtext
-from classes_donnees import*
-from poisson import *
-from Gestion_SQLite import *
-from Recherches import *
-from graphique import *
-import json, csv
-
+from recherches import Recherches
+from graphique import Graphique
+import sqlite3
+from Gestion_SQLite import Sqlite
+from classes_donnees import DonneePoisson, DonneeRecherche
+import random
+from constante import *
+from global_land_mask import globe
 from poisson import Poisson
+from fichier import Fichier
 
 
 class Interface(tk.Tk):
@@ -48,6 +50,7 @@ class Interface(tk.Tk):
         self.poisson_sous_app = Poisson(self.db)
         self.recherche_sous_app = Recherches(self.db)
         self.graphique_sous_app = Graphique(self.db)
+        self.fichier_sous_app = Fichier(self.db)
         self.creer_widgets()
 
     def creer_widgets(self):
@@ -58,9 +61,13 @@ class Interface(tk.Tk):
         self.columnconfigure(0, weight=1)
 
         tk.Label(self, text = "Bienvenue dans la base de donnée de la population de poisson", font = ("Arial", 18, "bold")).grid(row=0, column=0, sticky="ew", padx=10, pady=10)
-        tk.Button(self, text = "Ajouter un individu à la base de donnée", command= self.ajouter_poisson, font = ("Arial", 20, "bold")).grid(row=1, column=0, sticky="nsew", padx=20, pady=20)
-        tk.Button(self, text = "Ajouter une recherche à la base de donnée", command= self.ajouter_recherche, font = ("Arial", 20, "bold")).grid(row=2, column=0, sticky="nsew", padx=20, pady=20)
-        tk.Button(self, text = "Mesure des données et estimation de la population courante ou future", command= self.voir_graphiques, font = ("Arial", 20, "bold")).grid(row=3, column=0, sticky="nsew", padx=20, pady=20)
+        tk.Button(self, text = "Ajouter un individu à la base de donnée", command= self.ajouter_poisson, font = ("Arial", 8, "bold")).grid(row=1, column=0, sticky="nsew", padx=20, pady=20)
+        tk.Button(self, text = "Ajouter une recherche à la base de donnée", command= self.ajouter_recherche, font = ("Arial", 8, "bold")).grid(row=2, column=0, sticky="nsew", padx=20, pady=20)
+        tk.Button(self, text = "Mesure des données et estimation de la population courante ou future", command= self.voir_graphiques, font = ("Arial", 8, "bold")).grid(row=3, column=0, sticky="nsew", padx=20, pady=20)
+        tk.Button(self, text="Ajouter les tests aléatoires automatisés", command=self.importer_exporter,
+                  font=("Arial", 8, "bold")).grid(row=3, column=0, sticky="nsew", padx=20, pady=20)
+
+        tk.Button(self, text = "Ajouter les tests aléatoires automatisés", command = self.ajouter_tests, font = ("Arial", 8, "bold")).grid(row=3, column=0, sticky="nsew", padx=20, pady=20)
 
     def ajouter_poisson(self):
         # Appelle la classe poisson qui ajoute un poisson ou non
@@ -72,6 +79,26 @@ class Interface(tk.Tk):
 
     def voir_graphiques(self):
         self.graphique_sous_app.creer_widgets()
+
+    def importer_exporter(self):
+        self.fichier_sous_app.creer_widgets()
+
+    def ajouter_tests(self):
+        # Génère 5000 poissons dans l'océan
+        for _ in range(5000):
+            poids = round(random.uniform(0.0, 35.0), 2)
+            taille = round(random.uniform(10.0, 110.0), 2)
+            index_sexe = random.randint(0, 2)
+            sexe = SEXE[index_sexe]
+            index_sante = random.randint(0, 1)
+            sante = OUINON[index_sante]
+            while True:
+                latitude = round(random.uniform(-90, 90), 2)
+                longitude = round(random.uniform(-180, 180), 2)
+                if globe.is_ocean(latitude, longitude):
+                    break
+            poisson = DonneePoisson("Katsuwonus pelamis", poids, taille, latitude, longitude, sexe, index_sante, sante)
+            self.db.ajouter_poisson(poisson)
 
 
 

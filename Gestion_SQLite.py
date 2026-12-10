@@ -59,6 +59,18 @@ class Sqlite:
         """, (id))
         resultat = cursor.fetchone()
         return resultat is not None
+    def fetch_poissons(self):
+        cursor = self.conn.cursor()
+
+        cursor.execute("""
+                            SELECT *
+                            FROM poissons
+                            ORDER BY id DESC
+                        """)
+
+        lignes = cursor.fetchall()
+        return lignes
+
     def ajouter_recherche(self, recherche):
         cursor = self.conn.cursor()
         cursor.execute("""
@@ -81,3 +93,14 @@ class Sqlite:
         self.conn.commit()
         id = cursor.lastrowid
         return id
+    def fetch_recherches(self):
+        cursor = self.conn.cursor()
+
+        cursor.execute("""
+                                   SELECT *
+                                   FROM recherches
+                                   ORDER BY id DESC
+                               """)
+
+        lignes = cursor.fetchall()
+        return lignes

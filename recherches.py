@@ -1,5 +1,7 @@
-from main import *
-from poisson import *
+import tkinter as tk
+from tkinter import messagebox
+from poisson import Poisson
+from classes_donnees import DonneeRecherche
 class Recherches(tk.Tk):
     def __init__(self, db):
         # Initialisation de tkinter et de l'interface
