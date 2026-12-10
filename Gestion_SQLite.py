@@ -36,7 +36,7 @@ class Sqlite:
                                 latitude TEXT NOT NULL,
                                 longitude  TEXT NOT NULL,
                                 sexe TEXT NOT NULL,
-                                sante TEXT NOT NULL,
+                                sante BOOL NOT NULL,
                                 niveau_sante TEXT NOT NULL
                             )
                         """)
