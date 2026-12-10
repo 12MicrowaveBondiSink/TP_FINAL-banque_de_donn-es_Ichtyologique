@@ -24,3 +24,14 @@ class Sqlite:
         cursor = self.conn.cursor()
         cursor.execute(f"Select id FROM employees WHERE mot_passe = {mot_passe} AND id = {id}")
         return cursor.fetchone()
+
+    def supprimer_employe(self, prenom, nom, mot_passe):
+        curseur = self.conn.execute(
+            """
+            DELETE FROM employees
+            WHERE prenom = ? AND nom = ? AND mot_passe = ?
+            """,
+            (prenom, nom, mot_passe)
+        )
+        self.conn.commit()
+        return curseur.rowcount
