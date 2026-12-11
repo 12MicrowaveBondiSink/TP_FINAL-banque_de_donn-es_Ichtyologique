@@ -1,4 +1,7 @@
 import sqlite3
+
+from matplotlib.units import DecimalConverter
+
 DB_PATH = "Donnees.db"
 
 class Sqlite:
@@ -104,3 +107,54 @@ class Sqlite:
 
         lignes = cursor.fetchall()
         return lignes
+    def fetch_id_poissons_recherches(self, profondeur):
+        cursor = self.conn.cursor()
+
+        cursor.execute("""
+                                           SELECT id_poissons
+                                           FROM recherches
+                                           WHERE profondeur < ? and profondeur > ?
+                                           ORDER BY id DESC
+                                       """, (profondeur[0], profondeur[1]))
+
+        lignes = cursor.fetchall()
+        print(lignes)
+        return lignes
+    def rechercher_especes(self):
+        cursor = self.conn.cursor()
+        cursor.execute("""
+        SELECT espece
+        FROM poissons
+        GROUP BY espece""")
+        especes = cursor.fetchall()
+        return especes
+    def retourner_coordonnees(self, espece, sante, profondeur):
+        cursor = self.conn.cursor()
+
+        conditions = []
+        parametres = []
+
+        if espece != "Tous":
+            conditions.append("espece = ?")
+            parametres.append(espece)
+
+        if sante != "Peu importe":
+            conditions.append("sante = ?")
+            parametres.append(sante)
+
+        if profondeur:
+            id_poissons = self.fetch_id_poissons_recherches(profondeur)
+            if not id_poissons:
+                return []  # aucun poisson ne correspond à cette profondeur
+            placeholders = ", ".join("?" * len(id_poissons))
+            conditions.append(f"id IN ({placeholders})")
+            parametres.extend(id_poissons)
+
+        requete = "SELECT latitude, longitude FROM poissons"
+        if conditions:
+            requete += " WHERE " + " AND ".join(conditions)
+
+        cursor.execute(requete, parametres)
+        points = cursor.fetchall()
+        vraies_points = [(point[0].strip("[]'\" "), point[1].strip("[]'\" ")) for point in points]
+        return vraies_points

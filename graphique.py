@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk, messagebox
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from mpl_toolkits.basemap import Basemap
@@ -25,24 +25,65 @@ class Graphique(tk.Tk):
 
         # Variable Tkinter pour le type de graphique
         self.type_graphique = tk.StringVar(value="Nuage de points")
+        self.espece = tk.StringVar(value="Katsuwonus pelamis")
+        self.sante = tk.StringVar(value="Peu importe")
+        especes = self.db.rechercher_especes()
+        self.especes = [esp for esp in especes[0]].append("Tous")
+        print(self.especes)
+
         header_frame = ttk.Frame(self)
         header_frame.grid(row=0, column=0, sticky="ew", padx=10, pady=10)
+        header_frame.rowconfigure([0,1,2], weight=1)
 
         lbl_type = ttk.Label(header_frame, text="Type de graphique :")
-        lbl_type.grid(row=0, column=0, padx=5)
+        lbl_type.grid(row=0, column=0, padx=5, sticky = "w")
 
         # Menu déroulant pour choisir le type de graphique
         combo = ttk.Combobox(header_frame, textvariable=self.type_graphique,
                              values=["Nuage de points", "Nuage flouté"], state="readonly")
-        combo.grid(row=0, column=1)
+        combo.grid(row=0, column=1, sticky = "w")
+        lbl_espece = tk.Label(header_frame, text= "Espèce : ")
+        lbl_espece.grid(row=0, column=2, padx=5, sticky = "w")
+        combo = ttk.Combobox(header_frame, textvariable=self.espece, values = self.especes, state="readonly")
+        combo.grid(row=0, column=3, sticky = "w")
+
+        lbl_sante = tk.Label(header_frame, text="Sante : ")
+        lbl_sante.grid(row=1, column=2, padx=5, sticky = "w")
+        combo_sante = ttk.Combobox(header_frame, textvariable=self.sante,values = ["En santé", "Malade", "Peu importe"], state="readonly")
+        combo_sante.grid(row=1, column=3, sticky = "w")
+
+        lbl_profondeur = ttk.Label(header_frame, text="Profondeur x-x (optionnelle):")
+        lbl_profondeur.grid(row=1, column=0, padx=5, sticky = "w")
+        self.entry_profondeur = tk.Entry(header_frame)
+        self.entry_profondeur.grid(row=1, column=1, sticky = "w")
 
         # Bouton pour tracer le graphique sélectionné
         btn = ttk.Button(header_frame, text="Tracer", command=self.mettre_a_jour_graphe)
-        btn.grid(row=0, column=2, padx=10)
+        btn.grid(row=0, column=4, padx=10)
+
+
+    def rechercher_poisson(self):
+        pass
 
 
     def mettre_a_jour_graphe(self):
         """Met Ã  jour le graphique en fonction du type choisi"""
+        try:
+            if self.entry_profondeur.get().strip():
+                profondeur = self.entry_profondeur.get().strip()
+                profondeur.split("-")
+                print(profondeur, profondeur[0], profondeur[1])
+                if int(profondeur[0]) <= 0 or int(profondeur[1]) < int(profondeur[0]):
+                    raise ValueError
+        except Exception:
+            messagebox.showwarning("Erreur","Veuillez entrer un range de profondeur réaliste")
+            return
+        if self.sante.get() == "En santé":
+            self.sante = True
+        if self.sante.get() == "Malade":
+            self.sante = False
+        points = self.db.retourner_coordonnees(espece = self.espece.get(), sante = self.sante.get(), profondeur = self.entry_profondeur.get().strip())
+
 
         fig = Figure(figsize=(8, 5))
         ax = fig.add_subplot(1,1,1)
@@ -53,8 +94,12 @@ class Graphique(tk.Tk):
         m.drawcoastlines(linewidth=0.5)
         m.drawparallels(np.arange(-90., 99., 30.))
         m.drawmeridians(np.arange(-180., 180., 60.))
+        for point in points:
+            xpt, ypt = m(point[1], point[0])
+            m.plot(xpt, ypt, 'r', ms=1)  # plot a  dot there
+
 
 
         canvas = FigureCanvasTkAgg(fig, master=self)
         canvas.draw()
-        canvas.get_tk_widget().grid(row = 1, column = 0, sticky="nsew", padx=10, pady=10)
+        canvas.get_tk_widget().grid(row = 3, column = 0, sticky="nsew", padx=10, pady=10)

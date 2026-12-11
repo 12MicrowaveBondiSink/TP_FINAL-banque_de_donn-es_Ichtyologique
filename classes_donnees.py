@@ -193,19 +193,10 @@ class DonneeRecherche:
 
     @profondeur.setter
     def profondeur(self, profondeur):
-        if "-" in profondeur:
-            try:
-                p = list(map(int, profondeur.split("-")))
-                if p[0] > p[1]:
-                    raise ValueError
-
-            except Exception:
-                raise ValueError("La date est du mauvais format")
-        else:
-            try:
-                profondeur = Decimal(profondeur)
-            except Exception:
-                raise ValueError("La profondeur doit être en decimal")
+        try:
+            profondeur = Decimal(profondeur)
+        except Exception:
+            raise ValueError("La profondeur doit être en decimal")
         self.__profondeur = str(profondeur)
 
     @latitude.setter
