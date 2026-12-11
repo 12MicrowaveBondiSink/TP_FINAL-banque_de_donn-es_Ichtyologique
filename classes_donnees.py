@@ -224,5 +224,56 @@ class DonneeRecherche:
             raise ValueError("La superficie doit être en decimal")
         self.__superficie = superficie
 
+class DonneeUtilisateur:
+    def __init__(self, mot_passe, nom, prenom, date_naissance):
+        # Le mot de passe de l'utilisateur
+        self.mot_passe = mot_passe
+        # Le nom de l'utilisateur
+        self.nom = nom
+        # Le prenom de l'utilisateur
+        self.prenom = prenom
+        # La date de naissance
+        self.date_naissance = date_naissance
+
+    @property
+    def mot_passe(self):
+        return self.__mot_passe
+    @property
+    def nom(self):
+        return self.__nom
+    @property
+    def prenom(self):
+        return self.__prenom
+    @property
+    def date_naissance(self):
+        return self.__date_naissance
+
+    @mot_passe.setter
+    def mot_passe(self, mot_passe):
+        # Verification que ce n'est pas vide
+        if not mot_passe.strip():
+            raise ValueError("Le mot de passe ne peut pas etre vide")
+        self.__mot_passe = mot_passe.strip()
+    @nom.setter
+    def nom(self, nom):
+        # Verification que ce n'est pas vide
+        if not nom.strip():
+            raise ValueError("Le nom ne peut pas etre vide")
+        self.__nom = nom.strip()
+    @prenom.setter
+    def prenom(self, prenom):
+        # Verification que ce n'est pas vide
+        if not prenom.strip():
+            raise ValueError("Le prenom ne peut pas etre vide")
+        self.__prenom = prenom.strip()
+    @date_naissance.setter
+    def date_naissance(self, date_naissance):
+        if not date_naissance.strip():
+            raise ValueError("Le date na naissance ne peut pas etre vide")
+        if not date_naissance.strip().alnum():
+            raise ValueError("Le date na naissance doit etre compose de lettre et de chiffres")
+        self.__date_naissance = date_naissance
+
+
 
 

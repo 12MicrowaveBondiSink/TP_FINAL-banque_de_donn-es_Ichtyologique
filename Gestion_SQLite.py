@@ -66,6 +66,16 @@ class Sqlite:
         cursor = self.conn.cursor()
         cursor.execute("""DELETE FROM poissons WHERE id = ?""", (id,))
 
+    def supprimer_employe(self, prenom, nom, mot_passe):
+        curseur = self.conn.execute(
+            """
+            DELETE FROM employees
+            WHERE prenom = ? AND nom = ? AND mot_passe = ?
+            """,
+            (prenom, nom, mot_passe)
+        )
+        self.conn.commit()
+        return curseur.rowcount
     def rechercher_poisson(self, id_poisson):
         cursor = self.conn.cursor()
         cursor.execute("""
