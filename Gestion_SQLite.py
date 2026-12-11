@@ -36,7 +36,7 @@ class Sqlite:
                                 latitude TEXT NOT NULL,
                                 longitude  TEXT NOT NULL,
                                 sexe TEXT NOT NULL,
-                                sante TEXT NOT NULL,
+                                sante BOOL NOT NULL,
                                 niveau_sante TEXT NOT NULL
                             )
                         """)
@@ -60,13 +60,13 @@ class Sqlite:
         )
         self.conn.commit()
         return curseur.rowcount
-    def rechercher_poisson(self, id):
+    def rechercher_poisson(self, id_poisson):
         cursor = self.conn.cursor()
         cursor.execute("""
         SELECT id
         FROM poissons
         WHERE id = ?
-        """, (id))
+        """, (id_poisson,))
         resultat = cursor.fetchone()
         return resultat is not None
     def fetch_poissons(self):

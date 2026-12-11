@@ -83,7 +83,7 @@ class DonneePoisson:
         if not isinstance(latitude, list):
             raise ValueError("La latitude doit être une liste")
         # Vérification que les valeurs peut se transformer en decimal
-        for i, valeur in enumerate(latitude):
+        for valeur in latitude:
             try:
                 Decimal(valeur)
             except Exception:
@@ -125,7 +125,6 @@ class DonneePoisson:
     def niveau_sante(self, nouveau_niveau_sante):
         # Aucune vérification nécéssaire
         self.__niveau_sante = str(nouveau_niveau_sante)
-        print(self.__niveau_sante)
 
 class DonneeRecherche:
     def __init__(self, db, id_poissons, date, profondeur, latitude, longitude, superficie=0):
@@ -163,28 +162,32 @@ class DonneeRecherche:
     def id_poissons(self, id_poissons):
         # Vérification que ce n'est pas vide
         if not id_poissons:
-            raise ValueError("La latitude ne peut pas être vide")
+            raise ValueError("Les id ne peut pas être vide")
         # Vérification que c'est une liste
         if not isinstance(id_poissons, list):
-            raise ValueError("La latitude doit être une liste")
+            raise ValueError("Les id doivent être dans une liste")
         # Vérification que les valeurs peuvent se transformer en int
-        for i, valeur in enumerate(id_poissons):
+        for valeur in id_poissons:
             try:
                int(valeur)
-            except Exception:
+            except ValueError:
                 raise ValueError("Les id sont des nombres positifs")
-        for i, valeur in enumerate(id_poissons):
-            if not self.db.rechercher_poisson(valeur):
+        for valeur in id_poissons:
+            print(valeur)
+            print(type(valeur))
+            if not self.db.rechercher_poisson(int(valeur)):
                 raise ValueError(f"L'id {valeur} n'est pas dans la base de donnée. Veuillez ajouter tous les poissons avant la recherche")
+
         self.__id_poissons = str(id_poissons)
 
     @date.setter
     def date(self, date):
         try:
-            date_valide = datetime.strptime(date, "%Y/%m/%d")
+            date_valide = datetime.strptime(date.strip(), "%Y/%m/%d")
             if date_valide.strftime("%Y/%m/%d") != date:
+                print(date_valide.strftime("%Y/%m/%d"), date)
                 raise ValueError
-        except Exception:
+        except ValueError:
             raise ValueError("La date est du mauvais format")
         self.__date = date
 
