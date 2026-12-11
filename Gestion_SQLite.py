@@ -52,6 +52,19 @@ class Sqlite:
         self.conn.commit()
         id = cursor.lastrowid
         return id
+    def modifier_poisson(self, poisson, id):
+        cursor = self.conn.cursor()
+        cursor.execute("""UPDATE poissons 
+                       SET espece = ?, poids = ?, taille = ?, latitude = ?, longitude= ?, sexe = ?, sante = ?, niveau_sante = ?
+                       WHERE id = ?"""
+                     ,
+                       (poisson.espece, poisson.poids, poisson.taille, poisson.latitude, poisson.longitude,
+                        poisson.sexe, poisson.sante, poisson.niveau_sante, id)
+                       )
+        self.conn.commit()
+    def supprimer_poisson(self, id):
+        cursor = self.conn.cursor()
+        cursor.execute("""DELETE FROM poissons WHERE id = ?""", (id,))
 
     def rechercher_poisson(self, id_poisson):
         cursor = self.conn.cursor()

@@ -59,7 +59,7 @@ class Interface(tk.Tk):
         self.rowconfigure([0,1,2,3,4,5], weight=1)
         self.columnconfigure(0, weight=1)
 
-        tk.Label(self, text = "Bienvenue dans la base de donnée de la population de poisson", font = ("Arial", 18, "bold")).grid(row=0, column=0, sticky="ew", padx=10, pady=10)
+        tk.Label(self, text = "Bienvenue dans la base de donnée ichtyologique", font = ("Arial", 18, "bold")).grid(row=0, column=0, sticky="ew", padx=10, pady=10)
         tk.Button(self, text = "Ajouter un individu à la base de donnée", command= self.ajouter_poisson, font = ("Arial", 12, "bold")).grid(row=1, column=0, sticky="nsew", padx=20, pady=20)
         tk.Button(self, text = "Ajouter une recherche à la base de donnée", command= self.ajouter_recherche, font = ("Arial", 12, "bold")).grid(row=2, column=0, sticky="nsew", padx=20, pady=20)
         tk.Button(self, text = "Mesure des données et estimation de la population courante ou future", command= self.voir_graphiques, font = ("Arial", 12, "bold")).grid(row=3, column=0, sticky="nsew", padx=20, pady=20)

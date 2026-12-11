@@ -85,9 +85,10 @@ class DonneePoisson:
         # Vérification que les valeurs peut se transformer en decimal
         for valeur in latitude:
             try:
-                Decimal(valeur)
+                if Decimal(valeur) < -90 or Decimal(valeur) > 90:
+                    raise ValueError
             except Exception:
-                raise ValueError("La latitude doit être en decimal")
+                raise ValueError("La latitude doit être en decimal et entre -90 et 90")
         self.__latitude = str(latitude)
 
     @longitude.setter
@@ -101,7 +102,8 @@ class DonneePoisson:
         # Vérification que les valeurs peut se transformer en decimal
         for i, valeur in enumerate(longitude):
             try:
-               Decimal(valeur)
+                if Decimal(valeur) < -180 or Decimal(valeur) > 180:
+                    raise ValueError
             except Exception:
                 raise ValueError("La longitude doit être en decimal")
 
