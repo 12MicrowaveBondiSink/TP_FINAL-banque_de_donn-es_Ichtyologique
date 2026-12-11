@@ -173,8 +173,6 @@ class DonneeRecherche:
             except ValueError:
                 raise ValueError("Les id sont des nombres positifs")
         for valeur in id_poissons:
-            print(valeur)
-            print(type(valeur))
             if not self.db.rechercher_poisson(int(valeur)):
                 raise ValueError(f"L'id {valeur} n'est pas dans la base de donnée. Veuillez ajouter tous les poissons avant la recherche")
 
@@ -185,7 +183,6 @@ class DonneeRecherche:
         try:
             date_valide = datetime.strptime(date.strip(), "%Y/%m/%d")
             if date_valide.strftime("%Y/%m/%d") != date:
-                print(date_valide.strftime("%Y/%m/%d"), date)
                 raise ValueError
         except ValueError:
             raise ValueError("La date est du mauvais format")
@@ -194,10 +191,10 @@ class DonneeRecherche:
     @profondeur.setter
     def profondeur(self, profondeur):
         try:
-            profondeur = Decimal(profondeur)
+            profondeur = int(profondeur)
         except Exception:
             raise ValueError("La profondeur doit être en decimal")
-        self.__profondeur = str(profondeur)
+        self.__profondeur = int(profondeur)
 
     @latitude.setter
     def latitude(self, latitude):

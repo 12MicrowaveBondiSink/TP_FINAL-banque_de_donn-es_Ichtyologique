@@ -24,11 +24,11 @@ class Graphique(tk.Tk):
         self.rowconfigure(1, weight=1)
 
         # Variable Tkinter pour le type de graphique
-        self.type_graphique = tk.StringVar(value="Nuage de points")
-        self.espece = tk.StringVar(value="Katsuwonus pelamis")
-        self.sante = tk.StringVar(value="Peu importe")
-        especes = self.db.rechercher_especes()
-        self.especes = [esp for esp in especes[0]].append("Tous")
+        self.type_graphique = tk.StringVar(value="Nuage de points", master=self)
+        self.espece = tk.StringVar(value="Katsuwonus pelamis", master=self)
+        self.sante = tk.StringVar(value="Peu importe", master = self)
+        self.especes = [espece[0] for espece in self.db.rechercher_especes()]
+
         print(self.especes)
 
         header_frame = ttk.Frame(self)
@@ -44,8 +44,8 @@ class Graphique(tk.Tk):
         combo.grid(row=0, column=1, sticky = "w")
         lbl_espece = tk.Label(header_frame, text= "Espèce : ")
         lbl_espece.grid(row=0, column=2, padx=5, sticky = "w")
-        combo = ttk.Combobox(header_frame, textvariable=self.espece, values = self.especes, state="readonly")
-        combo.grid(row=0, column=3, sticky = "w")
+        combo_espece = ttk.Combobox(header_frame, textvariable=self.espece, values = self.especes, state="readonly")
+        combo_espece.grid(row=0, column=3, sticky = "w")
 
         lbl_sante = tk.Label(header_frame, text="Sante : ")
         lbl_sante.grid(row=1, column=2, padx=5, sticky = "w")
@@ -60,29 +60,30 @@ class Graphique(tk.Tk):
         # Bouton pour tracer le graphique sélectionné
         btn = ttk.Button(header_frame, text="Tracer", command=self.mettre_a_jour_graphe)
         btn.grid(row=0, column=4, padx=10)
+        tk.Button(header_frame, text = "Fermer", command = self.withdraw).grid(row=1, column=4, padx=10)
 
-
-    def rechercher_poisson(self):
-        pass
 
 
     def mettre_a_jour_graphe(self):
         """Met Ã  jour le graphique en fonction du type choisi"""
         try:
+            liste_profondeur = None
             if self.entry_profondeur.get().strip():
                 profondeur = self.entry_profondeur.get().strip()
-                profondeur.split("-")
-                print(profondeur, profondeur[0], profondeur[1])
-                if int(profondeur[0]) <= 0 or int(profondeur[1]) < int(profondeur[0]):
+                liste_profondeur = [int(valeur) for valeur in profondeur.split("-")]
+                if int(liste_profondeur[0]) <= 0 or int(liste_profondeur[1]) < int(liste_profondeur[0]):
                     raise ValueError
         except Exception:
             messagebox.showwarning("Erreur","Veuillez entrer un range de profondeur réaliste")
             return
         if self.sante.get() == "En santé":
-            self.sante = True
-        if self.sante.get() == "Malade":
-            self.sante = False
-        points = self.db.retourner_coordonnees(espece = self.espece.get(), sante = self.sante.get(), profondeur = self.entry_profondeur.get().strip())
+            sante = 1
+        elif self.sante.get() == "Malade":
+            sante = 0
+        else:
+            sante = "Peu importe"
+        print(self.sante.get())
+        points = self.db.retourner_coordonnees(espece = self.espece.get(), sante = sante, profondeur = liste_profondeur)
 
 
         fig = Figure(figsize=(8, 5))
@@ -94,9 +95,11 @@ class Graphique(tk.Tk):
         m.drawcoastlines(linewidth=0.5)
         m.drawparallels(np.arange(-90., 99., 30.))
         m.drawmeridians(np.arange(-180., 180., 60.))
-        for point in points:
-            xpt, ypt = m(point[1], point[0])
-            m.plot(xpt, ypt, 'r', ms=1)  # plot a  dot there
+        lats = [float(p[0]) for p in points]
+        lons = [float(p[1]) for p in points]
+        if lats:
+            x, y = m(lons, lats)
+            m.plot(x, y, 'ro', ms=2)
 
 
 

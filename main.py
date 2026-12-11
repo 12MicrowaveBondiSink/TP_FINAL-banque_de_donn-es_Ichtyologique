@@ -84,8 +84,8 @@ class Interface(tk.Tk):
 
     def ajouter_tests(self):
         # Génère 50 poissons dans l'océan
-        nb_poissons = 50
-        nb_poissons_par_recherche = 10
+        nb_poissons = 5000
+        nb_poissons_par_recherche = 100
         recherches = int(nb_poissons/nb_poissons_par_recherche)
         for _ in range(nb_poissons):
             poids = round(random.uniform(0.0, 35.0), 2)
@@ -104,14 +104,13 @@ class Interface(tk.Tk):
         for index_id in range(recherches):
             id_poissons = [str(index_id * nb_poissons_par_recherche + i) for i in range(1, nb_poissons_par_recherche + 1)]
             date = "2026/12/10"
-            profondeur = str(round(random.uniform(0.0, 5000), 2))
+            profondeur = random.randint(0, 8000)
             superficie = 0
             while True:
                 latitude = round(random.uniform(-90, 90), 2)
                 longitude = round(random.uniform(-180, 180), 2)
                 if globe.is_ocean(latitude, longitude):
                     break
-            print(id_poissons)
             recherche = DonneeRecherche(self.db, id_poissons, date, profondeur, latitude, longitude, superficie)
             self.db.ajouter_recherche(recherche)
         messagebox.showinfo("Succès", "Les tests automatisés ont été entrés avec succès")

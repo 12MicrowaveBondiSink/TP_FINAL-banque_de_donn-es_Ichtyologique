@@ -81,7 +81,7 @@ class Sqlite:
                                         id INTEGER PRIMARY KEY AUTOINCREMENT,
                                         id_poissons TEXT NOT NULL,
                                         date TEXT NOT NULL,
-                                        profondeur TEXT NOT NULL,
+                                        profondeur INT NOT NULL,
                                         latitude TEXT NOT NULL,
                                         longitude  TEXT NOT NULL,
                                         superficie TEXT NOT NULL
@@ -115,11 +115,13 @@ class Sqlite:
                                            FROM recherches
                                            WHERE profondeur < ? and profondeur > ?
                                            ORDER BY id DESC
-                                       """, (profondeur[0], profondeur[1]))
+                                       """, (profondeur[1], profondeur[0]))
 
         lignes = cursor.fetchall()
-        print(lignes)
-        return lignes
+        # Fait avec l'IA. J'ai essayé seul pendant 1 heure.
+        resultat = [int(x.strip().strip("'\"")) for s in lignes for x in s[0].strip("[]").split(",") if x.strip()]
+
+        return resultat
     def rechercher_especes(self):
         cursor = self.conn.cursor()
         cursor.execute("""
